@@ -10,17 +10,11 @@ Asistente de ventas con IA para una tienda de componentes. Busca en el catálogo
 
 > **In short:** an AI sales assistant for a PC parts store. The model never answers prices or stock from memory: it calls tools that query the database, and the results appear as product cards inside the chat. It runs locally with no accounts or API keys. The docs are in Spanish.
 
-## En un minuto
-
-- **Qué es:** un proyecto propio, de demostración, que abarca interfaz, API, base de datos y pruebas.
-- **El problema:** un modelo de lenguaje inventa precios y productos con facilidad. Aquí el modelo decide qué consultar, pero los datos salen siempre de la base.
-- **La parte más interesante:** las reglas de stock y presupuesto se aplican también en el código, aunque el modelo no las cumpla.
-- **La calidad:** 902 pruebas automáticas, sin llamar a servicios reales.
-- **Tecnologías:** Astro, React 19, TypeScript, Vercel AI SDK, Gemini, Supabase (PostgreSQL), Zod, Tailwind CSS 4 y Vitest.
-
-Si vas a mirar un solo archivo, que sea [`store-agent.ts`](src/lib/store-agent.ts): ahí están las 15 herramientas que puede usar el modelo.
-
 ## Qué hace
+
+Es el chat de una tienda de componentes de computador. La persona escribe lo que necesita, como se lo diría a un vendedor, y el asistente busca productos, los compara, arma un PC según el presupuesto, prepara el carrito, informa el estado de un pedido o deriva el caso a una persona.
+
+Los precios y el stock salen siempre de la base de datos de la tienda, no de la memoria de la IA. Algunos ejemplos de lo que se le puede pedir:
 
 | La persona escribe… | El asistente… |
 |---|---|
@@ -43,7 +37,11 @@ También recuerda las conversaciones anteriores, que se pueden renombrar y fijar
 
 Los productos y pedidos son inventados.
 
-## Cómo está armado
+## Cómo está hecho
+
+Es un proyecto propio, de demostración, que abarca la interfaz, la API, la base de datos y las pruebas.
+
+**Tecnologías:** Astro, React 19, TypeScript, Vercel AI SDK, Gemini, Supabase (PostgreSQL), Zod, Tailwind CSS 4 y Vitest.
 
 ```mermaid
 flowchart LR
@@ -60,6 +58,8 @@ flowchart LR
 El modelo decide **qué** consultar; el código decide **cómo** y con qué límites.
 
 ## Decisiones que vale la pena mirar
+
+Para empezar por un solo archivo, [`store-agent.ts`](src/lib/store-agent.ts) define las 15 herramientas que puede usar el modelo.
 
 | Problema | Solución | Código |
 |---|---|---|
