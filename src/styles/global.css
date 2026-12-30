@@ -1,0 +1,175 @@
+@import "tailwindcss";
+@import "@fontsource-variable/geist";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource-variable/jetbrains-mono";
+
+@theme {
+  /* Custom design tokens for the chat shell.
+     Deliberate, opinionated palette — not generic AI defaults.
+     Subject: a tech product catalog (PC components, Spanish market).
+     Audience: Spanish-speaking end users browsing hardware.
+     Job: render a focused, legible chat + product grid. */
+
+  --color-canvas: #0a0f20;
+  --color-surface: #111830;
+  --color-surface-raised: #18213d;
+  --color-border: #2c3a60;
+
+  --color-ink: #eaf2f8;
+  --color-ink-muted: #aab6d6;
+
+  --color-accent: #22d3ee;
+  --color-accent-strong: #0e8ca6;
+  --color-accent-ink: #04121f;
+
+  /* Secondary accent (purple) — sidebar "Nuevo chat", active item, etc. */
+  --color-accent-2: #a855f7;
+  --color-accent-2-strong: #7e22ce;
+  --color-accent-2-ink: #ffffff;
+
+  --color-bubble-user: rgba(34, 211, 238, 0.1);
+  --color-bubble-assistant: #1a2230;
+
+  --color-success: #34d399;
+  --color-warn: #fbbf24;
+  --color-danger: #fb7185;
+
+  --font-display:
+    "Space Grotesk Variable", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --font-body:
+    "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-sans:
+    "Geist Variable", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, sans-serif;
+  --font-mono:
+    "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    "Liberation Mono", "Courier New", monospace;
+
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.25rem;
+
+  --shadow-bubble:
+    0 12px 30px -18px rgba(34, 211, 238, 0.18),
+    0 8px 24px -16px rgba(0, 0, 0, 0.6);
+  --shadow-glow:
+    0 0 0 1px rgba(34, 211, 238, 0.45),
+    0 10px 40px -12px rgba(34, 211, 238, 0.25);
+
+  --animate-fade-in: fade-in 240ms ease-out both;
+  --animate-pop: pop 220ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+html {
+  color-scheme: dark;
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-body);
+  min-height: 100dvh;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Signature background texture: a very subtle cyan dot-grid, fixed and
+   low-opacity so it never competes with content. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: radial-gradient(
+    circle at center,
+    var(--color-accent) 1px,
+    transparent 1px
+  );
+  background-size: 22px 22px;
+  background-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Acción principal y burbuja de la persona: celeste a violeta claro. */
+.accion {
+  background: linear-gradient(120deg, #22d3ee, #8b9bff);
+}
+
+.marca {
+  background: linear-gradient(140deg, #22d3ee, #a855f7);
+}
+
+.fondo-chat {
+  background:
+    radial-gradient(circle at 12% 0, #5b21b68c, transparent 45%),
+    radial-gradient(circle at 95% 100%, #0e74907a, transparent 48%),
+    var(--color-canvas);
+}
+
+/* Antes de que cargue React, el teléfono ya muestra la barra lateral plegada. */
+@media (max-width: 767px) {
+  [data-arranque] [data-testid="sidebar"] {
+    width: 4rem;
+  }
+  [data-arranque] [data-testid="sidebar"] span {
+    display: none;
+  }
+  [data-arranque] [data-testid="sidebar-new-chat"] {
+    font-size: 0;
+  }
+}

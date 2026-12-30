@@ -1,0 +1,48 @@
+---
+/**
+ * NavRail — the 88px desktop rail shared by all 9 panel routes
+ * (mockup-verbatim: logo, 6 nav sections, spacer, Configuración, NT avatar).
+ *
+ * The amber dot on Conversaciones renders while escalations pend
+ * (spec: panel-shell / Navigation chrome — "GIVEN escalations pending WHEN
+ * loaded THEN amber dot on Conversaciones"). Interactivity is pure CSS, so
+ * the rail ships zero client JS.
+ */
+import { NAV_ICONS, NAV_ITEMS } from "./icons";
+
+interface Props {
+	active?: string;
+	escalationsPending?: boolean;
+}
+
+const { active = "", escalationsPending = true } = Astro.props;
+const isOn = (key: string): boolean =>
+	key === active || (key === "memoria" && active.startsWith("memoria"));
+---
+
+<nav class="rail" aria-label="Principal">
+	<div class="logo"><Fragment set:html={NAV_ICONS.logo} /></div>
+	{
+		NAV_ITEMS.map((item) => (
+			<a
+				class:list={["nav", { on: isOn(item.key) }]}
+				href={item.href}
+				aria-label={item.label}
+				aria-current={isOn(item.key) ? "page" : undefined}
+			>
+				<Fragment set:html={NAV_ICONS[item.key]} />
+				{item.key === "conversaciones" && escalationsPending && <span class="dot"></span>}
+			</a>
+		))
+	}
+	<div class="spacer"></div>
+	<a
+		class:list={["nav", { on: active === "configuracion" }]}
+		href="/configuracion"
+		aria-label="Configuración"
+		aria-current={active === "configuracion" ? "page" : undefined}
+	>
+		<Fragment set:html={NAV_ICONS.configuracion} />
+	</a>
+	<div class="me">NT</div>
+</nav>

@@ -1,0 +1,21 @@
+---
+/**
+ * PanelPageHeader — the `.head` block (title + sub + actions) shared by the
+ * panel pages. Pages place it inside `.page` (dashboard/pedidos/productos)
+ * or inside `.topbar` (memoria/flujos/configuración), matching each mockup.
+ */
+interface Props {
+	title?: string;
+	sub?: string;
+}
+
+const { title = "", sub = "" } = Astro.props;
+---
+
+<header class="head">
+	<div>
+		<h1 class="title">{title}</h1>
+		{sub && <p class="sub">{sub}</p>}
+	</div>
+	<div class="actions"><slot name="actions" /></div>
+</header>

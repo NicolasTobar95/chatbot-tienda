@@ -1,0 +1,27 @@
+-- ============================================================================
+-- Migration: 0003_unaccent_extension
+-- Change:    epic1-infrastructure-and-data
+-- Task:      TASK-EPIC1-005 (additive, prerequisite for /api/chat)
+-- Spec:      EPIC1-API-003 — keyword match must be accent-insensitive
+--
+-- Why this migration exists
+-- -------------------------
+-- TASK-EPIC1-005 implements the mock `/api/chat` endpoint with keyword
+-- search against `products.nombre` and `products.categoria`. The spec
+-- (EPIC1-API-003) requires accent-insensitive matching so that a user
+-- typing "grafica" (no accent) matches rows with `categoria =
+-- 'Tarjetas Gráficas'` (with accent).
+--
+-- Postgres `ILIKE` is CASE-insensitive but NOT accent-insensitive. The
+-- `pg_trgm` extension (added in 0002) accelerates substring search but
+-- does not normalize accents either. The clean fix is the `unaccent`
+-- extension — a deterministic Spanish-friendly text normalizer shipped
+-- with Postgres contrib.
+--
+-- This is a strictly additive migration:
+--   - No data changes.
+--   - No policy changes.
+--   - Idempotent via `CREATE EXTENSION IF NOT EXISTS`.
+-- ============================================================================
+
+CREATE EXTENSION IF NOT EXISTS unaccent;

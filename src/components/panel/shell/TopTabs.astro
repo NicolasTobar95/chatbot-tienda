@@ -1,0 +1,31 @@
+---
+/**
+ * TopTabs — the `.tabs` underline navigation used by the Memoria pages
+ * (Conocimiento de la tienda / Memoria por cliente / Personalidad y reglas).
+ * `count` renders the mono muted counter next to the label, like the mockups.
+ */
+interface Tab {
+	label: string;
+	href: string;
+	count?: number;
+	active?: boolean;
+}
+
+interface Props {
+	tabs: Tab[];
+	label?: string;
+}
+
+const { tabs, label = "Tipo de memoria" } = Astro.props;
+---
+
+<nav class="tabs" aria-label={label}>
+	{
+		tabs.map((tab) => (
+			<a class:list={["tab", { on: tab.active }]} href={tab.href} aria-current={tab.active ? "page" : undefined}>
+				{tab.label}
+				{tab.count !== undefined && <span class="mono muted" style="font-size: 13px">{tab.count}</span>}
+			</a>
+		))
+	}
+</nav>

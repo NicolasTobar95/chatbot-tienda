@@ -1,0 +1,67 @@
+---
+/**
+ * PanelLayout — shared shell for the 9 ChatFlow IA admin routes.
+ *
+ * - Imports `../styles/panel.css` globally (unscoped) so the class names
+ *   emitted by the React islands in later batches reach the ported mockup
+ *   styles (design D2).
+ * - Loads the mockup fonts (local files): Plus Jakarta Sans 400–800 + JetBrains Mono 500/700.
+ * - Props: `active` (rail `.nav.on` + `aria-current`, drawer `.mlink.on` +
+ *   `.msub`), `title` (mbar title + document title), `sub`, `fixed`
+ *   (`shell fixed` — used by /conversaciones, the only 100vh mockup), and
+ *   `escalationsPending` (amber dot on the Conversaciones rail item).
+ * - `mbar-action` slot: per-screen mobile topbar action. Default: the
+ *   notifications bell with the amber dot, as in every mockup except
+ *   /conversaciones (which overrides it with the search action in WU4).
+ */
+import "@fontsource-variable/plus-jakarta-sans";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/panel.css";
+import NavRail from "../components/panel/shell/NavRail.astro";
+import MobileDrawer from "../components/panel/shell/MobileDrawer.astro";
+import { NAV_ICONS, mbarIconKey } from "../components/panel/shell/icons";
+
+interface Props {
+	active?: string;
+	title?: string;
+	sub?: string;
+	fixed?: boolean;
+	escalationsPending?: boolean;
+}
+
+const { active = "", title = "", sub = "", fixed = false, escalationsPending = true } = Astro.props;
+const mbarIcon = NAV_ICONS[mbarIconKey(active)] ?? NAV_ICONS.logo;
+---
+
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title ? `${title} · ChatFlow IA` : "ChatFlow IA"}</title>
+	</head>
+	<body>
+		<div class:list={["shell", { fixed }]}>
+			<NavRail active={active} escalationsPending={escalationsPending} />
+			<main class="content">
+				<header class="mbar">
+					<MobileDrawer active={active} escalationsPending={escalationsPending} />
+					<span class="mtitle"><span class="mlogo"><Fragment set:html={mbarIcon} /></span>{title}</span>
+					<slot name="mbar-action">
+						<a
+							class="btn icon"
+							href="#notificaciones"
+							aria-label="Notificaciones"
+							style="position: relative"
+						>
+							<Fragment set:html={NAV_ICONS.bell} />
+							<span
+								style="position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: #E0901A"
+							></span>
+						</a>
+					</slot>
+				</header>
+				<slot />
+			</main>
+		</div>
+	</body>
+</html>

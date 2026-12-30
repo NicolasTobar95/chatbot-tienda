@@ -1,0 +1,33 @@
+---
+/**
+ * Main page: the chat, rendered as a React island.
+ */
+import "../styles/global.css";
+import { ChatShell } from "../components/ChatShell";
+---
+
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<meta
+			name="description"
+			content="Chat de catálogo — asistente IA para buscar productos."
+		/>
+		<title>Chat de catálogo</title>
+	</head>
+	<body>
+		<a
+			href="#chat"
+			class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-(--radius-md) focus:bg-(--color-accent) focus:px-4 focus:py-2 focus:text-(--color-accent-ink)"
+		>
+			Saltar al chat
+		</a>
+		<div id="chat">
+			<ChatShell client:visible />
+		</div>
+	</body>
+</html>

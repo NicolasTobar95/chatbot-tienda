@@ -1,0 +1,26 @@
+---
+import PanelLayout from "../../layouts/PanelLayout.astro";
+import PanelPageHeader from "../../components/panel/shell/PanelPageHeader.astro";
+import TopTabs from "../../components/panel/shell/TopTabs.astro";
+
+const tabs = [
+	{ label: "Conocimiento de la tienda", href: "/memoria/tienda", count: 42 },
+	{ label: "Memoria por cliente", href: "/memoria/clientes", count: 318 },
+	{ label: "Personalidad y reglas", href: "/memoria/reglas", active: true },
+];
+---
+
+<PanelLayout
+	active="memoria-reglas"
+	title="Memoria de la IA"
+	sub="Lo que la IA sabe de tu tienda y de cada cliente. Se usa en WhatsApp y en la web."
+>
+	<header class="topbar">
+		<PanelPageHeader
+			title="Memoria de la IA"
+			sub="Lo que la IA sabe de tu tienda y de cada cliente. Se usa en WhatsApp y en la web."
+		/>
+		<TopTabs tabs={tabs} />
+	</header>
+	<p class="muted" style="padding: 24px 36px">Sección en construcción.</p>
+</PanelLayout>

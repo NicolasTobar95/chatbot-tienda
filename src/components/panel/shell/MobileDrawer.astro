@@ -1,0 +1,104 @@
+---
+/**
+ * MobileDrawer — the ≤760px hamburger drawer, mockup-verbatim.
+ *
+ * Uses the native `<details>` element exactly like the mockups: the drawer
+ * opens/closes with zero JavaScript and the CSS-only backdrop
+ * (`.menu[open] summary::before`) closes affordance is handled by the
+ * browser. Header shows the dark brand block with the "IA respondiendo en 2
+ * canales" chip; nav lists links with counters, the Memoria sub-links, the
+ * Cuenta group and the user/role footer.
+ */
+import { NAV_ICONS } from "./icons";
+
+interface Props {
+	active?: string;
+	escalationsPending?: boolean;
+}
+
+const { active = "" } = Astro.props;
+const memoriaOn = active.startsWith("memoria");
+const sub = {
+	tienda: active === "memoria-tienda",
+	clientes: active === "memoria-clientes",
+	reglas: active === "memoria-reglas",
+};
+const linkOn = (key: string): boolean => key === active;
+---
+
+<details class="menu">
+	<summary class="btn icon" aria-label="Abrir menú"><Fragment set:html={NAV_ICONS.menu} /></summary>
+	<div class="mdrawer">
+		<div class="mhead">
+			<div class="mbrand"><span class="mlogo"><Fragment set:html={NAV_ICONS.logoSm} /></span>ChatFlow IA</div>
+			<span class="chip wa" style="align-self: flex-start"
+				><span style="width: 8px; height: 8px; border-radius: 50%; background: #16A34A"></span>IA respondiendo en 2 canales</span
+			>
+		</div>
+		<nav class="mnav" aria-label="Menú">
+			<a
+				class:list={["mlink", { on: linkOn("conversaciones") }]}
+				href="/conversaciones"
+				aria-current={linkOn("conversaciones") ? "page" : undefined}
+			>
+				<Fragment set:html={NAV_ICONS.conversaciones} />Conversaciones<span class="chip warn">3</span>
+			</a>
+			<a
+				class:list={["mlink", { on: linkOn("dashboard") }]}
+				href="/dashboard"
+				aria-current={linkOn("dashboard") ? "page" : undefined}
+			>
+				<Fragment set:html={NAV_ICONS.dashboard} />Dashboard
+			</a>
+			<a
+				class:list={["mlink", { on: linkOn("pedidos") }]}
+				href="/pedidos"
+				aria-current={linkOn("pedidos") ? "page" : undefined}
+			>
+				<Fragment set:html={NAV_ICONS.pedidos} />Pedidos y carritos<span class="chip gray">12</span>
+			</a>
+			<a class:list={["mlink", { on: memoriaOn }]} href="/memoria/tienda" aria-current={memoriaOn ? "page" : undefined}>
+				<Fragment set:html={NAV_ICONS.memoria} />Memoria de la IA
+			</a>
+			<div class="msub">
+				<a class:list={[{ on: sub.tienda }]} href="/memoria/tienda" aria-current={sub.tienda ? "page" : undefined}
+					>Tienda</a
+				>
+				<a
+					class:list={[{ on: sub.clientes }]}
+					href="/memoria/clientes"
+					aria-current={sub.clientes ? "page" : undefined}>Por cliente</a
+				>
+				<a class:list={[{ on: sub.reglas }]} href="/memoria/reglas" aria-current={sub.reglas ? "page" : undefined}
+					>Personalidad y reglas</a
+				>
+			</div>
+			<a
+				class:list={["mlink", { on: linkOn("productos") }]}
+				href="/productos"
+				aria-current={linkOn("productos") ? "page" : undefined}
+			>
+				<Fragment set:html={NAV_ICONS.productos} />Productos
+			</a>
+			<a class:list={["mlink", { on: linkOn("flujos") }]} href="/flujos" aria-current={linkOn("flujos") ? "page" : undefined}>
+				<Fragment set:html={NAV_ICONS.flujos} />Flujos
+			</a>
+			<p class="mgroup">Cuenta</p>
+			<a
+				class:list={["mlink", { on: linkOn("configuracion") }]}
+				href="/configuracion"
+				aria-current={linkOn("configuracion") ? "page" : undefined}
+			>
+				<Fragment set:html={NAV_ICONS.configuracion} />Configuración
+			</a>
+		</nav>
+		<div class="mfoot"
+			><div class="me" style="width: 40px; height: 40px">NT</div>
+			<div class="stack" style="gap: 2px"
+				><strong style="font-size: 14px">Nicolás Tobar</strong><span class="muted" style="font-size: 12px"
+					>Administrador</span
+				></div
+			></div
+		>
+	</div>
+</details>
